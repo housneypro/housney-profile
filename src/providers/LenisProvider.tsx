@@ -12,7 +12,7 @@ export function LenisProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (reduced) return
-    const instance = new Lenis({ lerp: 0.08, smoothWheel: true, wheelMultiplier: 0.9 })
+    const instance = new Lenis({ lerp: 0.1, smoothWheel: true, wheelMultiplier: 1.1 })
     instance.on('scroll', ScrollTrigger.update)
     const tick = (time: number) => instance.raf(time * 1000)
     gsap.ticker.add(tick)

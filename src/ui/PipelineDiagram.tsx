@@ -10,21 +10,40 @@ export const LANE_COLOR: Record<Lane, string> = {
   support: '#a1a1aa',
 }
 
-function Node({ pkg }: { pkg: PipelinePackage }) {
+/** 본선 단계: 상자 없이 단계 번호 · 이름 · 역할을 한 줄로 놓은 실행표의 행 */
+function StepRow({ pkg }: { pkg: PipelinePackage }) {
   return (
     <div
       data-pipe-node
       data-lane={pkg.lane}
-      className="glass-border rounded-2xl px-5 py-4 transition-all duration-500"
-      style={{ borderLeft: `2px solid ${LANE_COLOR[pkg.lane]}` }}
-      aria-label={`${pkg.name} — ${pkg.role} (${pkg.loc.toLocaleString('en-US')} LOC)`}
+      tabIndex={0}
+      className="peek-host grid grid-cols-[3.25rem_1fr] items-baseline gap-x-4 border-b border-mesh-line py-3"
+      aria-label={`${pkg.name} — ${pkg.role}`}
     >
-      <div className="flex items-baseline justify-between gap-4">
-        <span data-pipe-name className="font-medium text-mesh-text">{pkg.name}</span>
-        <span className="mono-label shrink-0">{pkg.loc.toLocaleString('en-US')}</span>
+      <span className="font-display text-3xl font-medium leading-none tracking-tight text-mesh-text">
+        {String(pkg.step).padStart(2, '0')}
+      </span>
+      <div className="lg:flex lg:items-baseline lg:justify-between lg:gap-4">
+        <span data-pipe-name className="text-lg font-medium text-mesh-text">{pkg.name}</span>
+        <p className="peek mt-0.5 text-xs text-mesh-copy lg:mt-0 lg:text-right">{pkg.role}</p>
       </div>
-      <p className="mt-1 text-xs text-mesh-copy">{pkg.role}</p>
-      {pkg.step && <span className="mono-label mt-2 inline-block text-mesh-accent">STEP {pkg.step}</span>}
+    </div>
+  )
+}
+
+/** 곁가지(HR 선행·지원): 레인 색 세로줄에 붙은 글 */
+function SideItem({ pkg }: { pkg: PipelinePackage }) {
+  return (
+    <div
+      data-pipe-node
+      data-lane={pkg.lane}
+      tabIndex={0}
+      className="peek-host py-1 pl-4"
+      style={{ borderLeft: `2px solid ${LANE_COLOR[pkg.lane]}` }}
+      aria-label={`${pkg.name} — ${pkg.role}`}
+    >
+      <span data-pipe-name className="font-medium text-mesh-text">{pkg.name}</span>
+      <p className="peek mt-0.5 text-xs text-mesh-copy">{pkg.role}</p>
     </div>
   )
 }
@@ -54,20 +73,28 @@ export function PipelineDiagram() {
 
   return (
     <div ref={root} className="relative">
-      {/* 지휘 노드 */}
-      <div className="mx-auto max-w-xl" data-lane="conductor">
-        <Node pkg={conductor} />
+      {/* 지휘: 전체를 덮는 검은 띠 하나 */}
+      <div data-lane="conductor">
+        <div
+          data-pipe-node
+          data-lane="conductor"
+          className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 rounded-xl bg-mesh-text px-6 py-3.5 text-white"
+          aria-label={`${conductor.name} — ${conductor.role}`}
+        >
+          <span data-pipe-name className="font-display text-xl font-medium">{conductor.name}</span>
+          <span className="text-sm text-white/70">{conductor.role}</span>
+        </div>
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_minmax(0,540px)_1fr]">
+      <div className="mt-8 grid gap-x-12 gap-y-8 lg:grid-cols-[1fr_minmax(0,540px)_1fr]">
         {/* HR 선행 레인 */}
-        <div className="flex flex-col gap-3 lg:pt-4" data-lane="hr">
+        <div className="flex flex-col gap-4" data-lane="hr">
           <span className="mono-label" style={{ color: LANE_COLOR.hr }}>{profile.work.fields.database.laneLabels.hr}</span>
-          {hrs.map(p => <Node key={p.id} pkg={p} />)}
+          {hrs.map(p => <SideItem key={p.id} pkg={p} />)}
         </div>
 
         {/* 본선 스파인 */}
-        <div className="relative flex flex-col gap-4" data-lane="main">
+        <div className="relative flex flex-col" data-lane="main">
           <span className="mono-label" style={{ color: LANE_COLOR.main }}>{profile.work.fields.database.laneLabels.main}</span>
           {!reduced && (
             <div className="pointer-events-none absolute -left-4 top-8 bottom-8 w-px bg-mesh-line" aria-hidden="true">
@@ -75,16 +102,16 @@ export function PipelineDiagram() {
               <div ref={pulseRef} className="absolute -left-[3px] h-[7px] w-[7px] rounded-full bg-mesh-accent shadow-[0_0_16px_rgba(0,0,0,0.35)]" />
             </div>
           )}
-          {mains.map(p => <Node key={p.id} pkg={p} />)}
-          <div data-lane-col="out" className="glass-border rounded-2xl border-mesh-accent px-5 py-4 text-center">
-            <span className="font-medium text-mesh-accent">{profile.work.fields.database.output}</span>
+          {mains.map(p => <StepRow key={p.id} pkg={p} />)}
+          <div data-lane-col="out" className="border-t-2 border-mesh-text pt-3">
+            <span className="font-display text-lg font-medium text-mesh-text">{profile.work.fields.database.output}</span>
           </div>
         </div>
 
         {/* 지원 레인 */}
-        <div className="flex flex-col gap-3 lg:pt-4" data-lane="support">
+        <div className="flex flex-col gap-4" data-lane="support">
           <span className="mono-label" style={{ color: LANE_COLOR.support }}>{profile.work.fields.database.laneLabels.support}</span>
-          {supports.map(p => <Node key={p.id} pkg={p} />)}
+          {supports.map(p => <SideItem key={p.id} pkg={p} />)}
         </div>
       </div>
     </div>

@@ -17,6 +17,8 @@ describe('CareerTimeline (#career)', () => {
     expect(container.querySelector('[data-stack-card]')).toBeNull()
     expect(cards[0].textContent).toContain('Platform AX')
     expect(cards[2].textContent).toContain('굿리치')
+    // 최근 경력 첫 줄은 로컬 LLM·RAG
+    expect(profile.career[0].points[0]).toContain('로컬 LLM')
     // 전 카드의 포인트·칩이 모두 보인다 (가림 없음 전제: sticky 클래스 미사용)
     for (const item of profile.career) {
       for (const pt of item.points) expect(container.textContent).toContain(pt)

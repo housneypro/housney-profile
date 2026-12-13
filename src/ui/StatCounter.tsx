@@ -9,8 +9,8 @@ export function StatCounter({ value, suffix, label, sub }: HeroStat) {
         <span ref={ref}>0</span>
         {suffix && <span className="text-mesh-accent">{suffix}</span>}
       </div>
-      <div className="text-[1.3rem] text-mesh-copy">{label}</div>
-      {sub && <div className="font-mono text-[1.02rem] uppercase tracking-[0.12em] text-mesh-muted">{sub}</div>}
+      <div className="text-[1.15rem] text-mesh-copy">{label}</div>
+      {sub && <div className="font-mono text-[0.82rem] uppercase tracking-[0.12em] text-mesh-muted">{sub}</div>}
     </div>
   )
 }

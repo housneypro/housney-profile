@@ -4,7 +4,7 @@ import { MotionProvider } from '@/providers/MotionProvider'
 import { FieldFrontend } from './FieldFrontend'
 import { profile } from '@/content/profile'
 
-describe('FieldFrontend (FIELD 03)', () => {
+describe('FieldFrontend (FIELD 04)', () => {
   it('방사형 노드 16개(+중앙 1) 렌더, 담당 5개 accent 클래스, 섹션 id frontend', () => {
     const { container } = render(
       <MotionProvider>

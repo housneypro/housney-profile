@@ -61,7 +61,7 @@ export function Hero({ booted }: { booted: boolean }) {
 
   return (
     <section ref={root} id="top" className="relative flex min-h-screen items-center overflow-hidden">
-      <div data-hero-inner className="mx-auto w-full max-w-6xl px-6 py-28 md:px-10">
+      <div data-hero-inner className="mx-auto w-full max-w-6xl px-6 py-24 md:px-10">
         <p data-hero-fade className="mb-6 flex items-center gap-2 font-mono text-[1.08rem] uppercase tracking-[0.14em] text-mesh-muted">
           <span className="h-2 w-2 animate-pulse rounded-full bg-mesh-accent" aria-hidden="true" />
           {profile.hero.status}
@@ -69,29 +69,32 @@ export function Hero({ booted }: { booted: boolean }) {
         <p data-hero-fade className="font-sans text-2xl font-medium tracking-wide text-mesh-copy md:text-3xl">
           {profile.hero.nameKo}
         </p>
-        <h1 ref={nameRef} className="mt-1 font-display text-6xl font-semibold leading-[0.95] tracking-tight text-mesh-text md:text-[7rem]">
+        <h1 ref={nameRef} className="mt-1 font-display text-6xl font-semibold leading-[0.95] tracking-tight text-mesh-text md:text-[6rem]">
           {profile.hero.name}
         </h1>
-        <p ref={tagRef} className="mt-6 max-w-xl text-xl text-mesh-copy md:text-2xl">
+        <p ref={tagRef} className="mt-6 max-w-2xl text-xl font-medium text-mesh-text md:text-2xl">
           {profile.hero.tagline}
         </p>
-        <p data-hero-fade className="mt-4 font-mono text-[1.05rem] uppercase tracking-[0.14em] text-mesh-muted">
+        <p data-hero-fade className="mt-3 max-w-2xl text-lg leading-relaxed text-mesh-copy md:text-xl">
+          {profile.hero.taglineSub}
+        </p>
+        <p data-hero-fade className="mt-5 font-mono text-[0.95rem] uppercase tracking-[0.14em] text-mesh-muted">
           {profile.hero.breadcrumb.join(' → ')}
         </p>
 
-        <div data-hero-fade className="mt-14 grid grid-cols-2 gap-8 md:grid-cols-4">
+        <div data-hero-fade className="mt-10 grid grid-cols-2 gap-8 md:grid-cols-4">
           {profile.hero.stats.map(s => (
             <StatCounter key={s.label} {...s} />
           ))}
         </div>
 
-        <div data-hero-fade className="mt-12 flex flex-wrap gap-3">
+        <div data-hero-fade className="mt-10 flex flex-wrap gap-3">
           {profile.hero.nodes.map(n => (
             <NodePill key={n.label} {...n} />
           ))}
         </div>
 
-        <p data-hero-fade className="mono-label mt-16 text-mesh-muted">
+        <p data-hero-fade className="mono-label mt-10 text-mesh-muted">
           ⌄ {profile.hero.scrollCue}
         </p>
       </div>

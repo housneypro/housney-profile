@@ -36,7 +36,7 @@ export function RadialDiagram() {
   )
 
   return (
-    <svg ref={svgRef} viewBox="0 0 800 800" className="mx-auto w-full max-w-3xl" role="img"
+    <svg ref={svgRef} viewBox="0 0 800 800" className="mx-auto w-full max-w-[34rem]" role="img"
       aria-label={`${profile.work.fields.frontend.framework.name}가 ${apps.length}개 업무 앱을 지탱하는 구조. 담당: ${apps.filter(a => a.owned).map(a => a.name).join(', ')}`}>
       {apps.map((app, i) => {
         const angle = (i / apps.length) * Math.PI * 2 - Math.PI / 2

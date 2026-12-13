@@ -87,10 +87,57 @@ body {
 }
 
 /* 파이프라인 노드 점화 */
-[data-pipe-node], [data-lane-col="out"] { opacity: 0.45; transition: opacity 0.5s, box-shadow 0.5s; }
+[data-pipe-node], [data-lane-col="out"] { opacity: 0.35; transition: opacity 0.5s; }
 .pipe-active, [data-lane="conductor"] [data-pipe-node],
 [data-lane="hr"] [data-pipe-node], [data-lane="support"] [data-pipe-node] { opacity: 1; }
-.pipe-active { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12), 0 12px 40px rgba(0, 0, 0, 0.10); }
 @media (prefers-reduced-motion: reduce) {
   [data-pipe-node], [data-lane-col="out"] { opacity: 1; }
+}
+
+/* 가로 스크롤은 되지만 스크롤바는 숨긴다 (WORK 분야 바로가기) */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* LLM 도식: 현재 단계의 진행 막대와 설명 전환 */
+@keyframes lab-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes lab-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.lab-fill { transform-origin: left; animation: lab-fill linear forwards; }
+.lab-in { animation: lab-in 0.4s ease both; }
+@media (prefers-reduced-motion: reduce) { .lab-fill, .lab-in { animation: none; } }
+
+/* 채택 근거 그래프: 넓은 화면에서는 이름 + 지표별 열 */
+@media (min-width: 48rem) {
+  .evidence-row { grid-template-columns: var(--ev-cols); align-items: center; }
+}
+
+/* 요청이 흐르는 선 · 터미널 커서 · 차례로 켜지는 단계 */
+@keyframes wire-flow { to { stroke-dashoffset: -24; } }
+.wire-flow { animation: wire-flow 1.1s linear infinite; }
+@keyframes caret { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
+.caret { animation: caret 1.1s steps(1) infinite; }
+@keyframes step-lit { 0% { opacity: 0; } 3%, 17% { opacity: 1; } 22%, 100% { opacity: 0; } }
+.step-lit { opacity: 0; animation: step-lit var(--lit-total, 8s) linear infinite; animation-delay: var(--lit-delay, 0s); }
+@keyframes chat-seq {
+  0% { opacity: 0; transform: translateY(8px); }
+  6%, 94% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+.chat-seq { animation: chat-seq 7s ease infinite backwards; animation-delay: var(--chat-delay, 0s); }
+@keyframes dash-flow { to { background-position: 12px 0; } }
+.dash-flow {
+  height: 1px;
+  background: repeating-linear-gradient(90deg, var(--color-mesh-text) 0 5px, transparent 5px 12px);
+  animation: dash-flow 0.7s linear infinite;
+}
+/* 제목에 마우스를 올리거나 누르면 펼쳐지는 설명 */
+.fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.35s ease; }
+.fold > * { min-height: 0; overflow: hidden; }
+:where(.fold-host:hover, .fold-host:focus-within, .fold-host[data-open='true']) .fold { grid-template-rows: 1fr; }
+/* 마우스를 올리거나 초점이 가면 나오는 한 줄 설명. 손가락으로 쓰는 화면에서는 항상 보인다. */
+.peek { opacity: 0; transition: opacity 0.3s; }
+:where(.peek-host:hover, .peek-host:focus-within) .peek { opacity: 1; }
+@media (hover: none) { .peek { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .wire-flow, .caret, .step-lit, .chat-seq, .dash-flow { animation: none !important; }
+  .peek { opacity: 1; }
 }

@@ -8,10 +8,10 @@ import { profile } from '@/content/profile'
 export const RAIL_RANGES = [
   { id: 'about', startSel: '#top', endSel: '#about' },
   { id: 'career', startSel: '#career', endSel: '#career' },
-  { id: 'work', startSel: '#work', endSel: '#ax' },
+  { id: 'work', startSel: '#work', endSel: '#backend' },
 ] as const satisfies readonly { id: string; startSel: string; endSel: string }[]
 
-/** 좌측 고정 레일 — 01/02/03 진행 표시, 03(WORK) 활성 시 필드 도트 5개 */
+/** 좌측 고정 레일 — 01/02/03 진행 표시, 03(WORK) 활성 시 필드 도트 */
 export function Rail() {
   const reduced = useReducedMotion()
   const [active, setActive] = useState('')

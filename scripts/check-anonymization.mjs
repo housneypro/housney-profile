@@ -12,6 +12,15 @@ const BANNED = [
   /fingate\.kr/i,
   /PG_[A-Z]/,
   /\bAIA\b/,
+  /bombom/i,
+  /봄봄/,
+  /\bboka/i,
+  /보카/,
+  /\bICC\b/,
+  /mattermost/i,
+  /매터모스트/,
+  /iwinv/i,
+  /\bAstra\b/,
 ]
 const EXTS = new Set(['.html', '.js', '.css', '.json', '.txt', '.svg'])
 

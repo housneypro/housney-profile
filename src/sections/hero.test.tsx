@@ -18,7 +18,7 @@ describe('Preloader', () => {
 })
 
 describe('Hero', () => {
-  it('이름·선언·상태 라벨·스탯 4개·노드 3개 렌더', () => {
+  it('이름·선언·보조 선언·상태 라벨·스탯 4개·바로가기 4개 렌더', () => {
     render(
       <MotionProvider>
         <Hero booted />
@@ -28,6 +28,8 @@ describe('Hero', () => {
     expect(screen.getByText(profile.hero.tagline)).toBeInTheDocument()
     expect(screen.getByText(profile.hero.status)).toBeInTheDocument()
     for (const s of profile.hero.stats) expect(screen.getByText(s.label)).toBeInTheDocument()
-    expect(screen.getAllByRole('link', { name: /nodes|Gate|Marketplace|Graph/i }).length).toBeGreaterThanOrEqual(3)
+    expect(screen.getByText(profile.hero.taglineSub)).toBeInTheDocument()
+    const links = screen.getAllByRole('link')
+    expect(links.map(a => a.getAttribute('href'))).toEqual(profile.hero.nodes.map(n => n.href))
   })
 })
